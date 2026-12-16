@@ -1,7 +1,7 @@
 # Tester
 Вот бы все заработало. 
 Эх, щас бы, щас бы.
-
+ldapsearch -H ldaps://company.com:636/ -x -s base -b '' "(objectClass=*)" "*" +
 
 nmap -v -sn -n 10.0-255.0-255.1,10,100,254 --open -oA nmap_10.0.0.0_address_space_subnets_discovery -PO
 
