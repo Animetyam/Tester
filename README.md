@@ -3,6 +3,13 @@
 Эх, щас бы, щас бы.
 ldapsearch -H ldaps://company.com:636/ -x -s base -b '' "(objectClass=*)" "*" +
 
+
+while read -r host; do
+    echo "========== $host =========="
+    ldapsearch -H "ldaps://$host:636/" -x -s base -b '' "(objectClass=*)" "*" +
+done < targets.txt
+
+
 nmap -v -sn -n 10.0-255.0-255.1,10,100,254 --open -oA nmap_10.0.0.0_address_space_subnets_discovery -PO
 
 nmap -v -sn -n 172.16-31.0-255.1,10,100,254 --open -oA nmap_172.16.0.0_address_space_subnets_discovery -PO
